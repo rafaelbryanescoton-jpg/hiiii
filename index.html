@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #F7FFF4;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 26px;
+      max-width: 700px;
+      margin: auto;
+      color: #4F6F52;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      margin: 15px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: none;
+      transition: 0.2s ease;
+    }
+
+    #yes {
+      background-color: #FF9DBB;
+      color: white;
+    }
+
+    #yes:hover {
+      background-color: #ff86ab;
+    }
+
+    #no {
+      background-color: #8FAF8A;
+      color: white;
+      position: absolute;
+    }
+
+    #message, #noMessage {
+      margin-top: 30px;
+      font-size: 17px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    #message {
+      color: #4F6F52;
+      background-color: #ffffff;
+    }
+
+    #noMessage {
+      color: #FF9DBB;
+      background-color: #ffffff;
+    }
+
+    a {
+      color: #FF9DBB;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<h1>
+  Can I ask you to hangout with me on Valentine's Day?
+  <br><br>
+  (A friendly date perhaps?) 💌
+</h1>
+
+<button id="yes" onclick="yesClick()">Yes 💖</button>
+<button id="no" onclick="noClick()">No 😅</button>
+
+<div id="message">
+  <p><strong>Pwede rin sa 13 if di ka free sa weekend, invite kita sa gig namin sa school namin mga 2–3pm if free ka non then punta tayo sa Matcha Day after gig naminnn. My treaaaat.</strong></p>
+
+  <p><strong>Or pwede rin sa 14, punta me sa banga, treat parin kita.</strong></p>
+
+  <p><strong>Or both hehe 😌</strong></p>
+
+  <p>
+    <a href="https://drive.google.com/file/d/1QJg3_JZ-ykSA6EiFdkQ7ikJn3K5LYOLs/view?usp=drivesdk" target="_blank">
+      🎁 Click here for something I made for you
+    </a>
+  </p>
+</div>
+
+<div id="noMessage">
+  <p>:(( awhhh okayyy langg, no worries.</p>
+</div>
+
+<script>
+  let noCount = 0;
+
+  function yesClick() {
+    // Show Valentine message
+    document.getElementById("message").style.display = "block";
+    // Hide the No message if it was showing
+    document.getElementById("noMessage").style.display = "none";
+  }
+
+  function noClick() {
+    noCount++;
+
+    if (noCount <= 3) {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      const noBtn = document.getElementById("no");
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    } else {
+      // Show the No message on the page
+      document.getElementById("noMessage").style.display = "block";
+      document.getElementById("no").disabled = true;
+    }
+  }
+</script>
+
+</body>
+</html>
